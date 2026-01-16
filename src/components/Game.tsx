@@ -41,12 +41,19 @@ export default function Game() {
   function handleClick(index: number) {
     const historyUpToStep = history.slice(0, stepNumber + 1);
     const current = historyUpToStep[historyUpToStep.length - 1];
+
     if (current[index] || winner) return;
     const nextSquares = current.slice();
+
+    if (nextSquares[index] || calculateWinner(current)) return;
     nextSquares[index] = activePlayerX ? "X" : "O";
 
     setHistory([...historyUpToStep, nextSquares]);
     setStepNumber(historyUpToStep.length);
+  }
+
+  function jumpTo(move: number) {
+    setStepNumber(move);
   }
 
   const winnerResult = calculateWinner(currentSquares);
@@ -85,6 +92,17 @@ export default function Game() {
       >
         Restart
       </button>
+      <div className="moveList">
+        {history.map((_, move) => {
+          const description =
+            move === 0 ? "Go to game start" : `Go to move #${move}`;
+          return (
+            <button key={move} onClick={() => jumpTo(move)}>
+              {description}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
