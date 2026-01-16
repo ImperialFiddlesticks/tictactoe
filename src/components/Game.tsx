@@ -83,25 +83,27 @@ export default function Game() {
         onClick={handleClick}
         winningLine={winningLine}
       />
-      <button
-        className="restartButton"
-        onClick={() => {
-          setHistory([new Array(9).fill(null)]);
-          setStepNumber(0);
-        }}
-      >
-        Restart
-      </button>
-      <div className="moveList">
-        {history.map((_, move) => {
-          const description =
-            move === 0 ? "Go to game start" : `Go to move #${move}`;
-          return (
-            <button key={move} onClick={() => jumpTo(move)}>
-              {description}
-            </button>
-          );
-        })}
+      <div className="controls">
+        <button
+          className="restartButton"
+          onClick={() => {
+            setHistory([new Array(9).fill(null)]);
+            setStepNumber(0);
+          }}
+        >
+          Restart
+        </button>
+        <div className="moveList">
+          {history.map((_, move) => {
+            const description =
+              move === 0 ? "Go to game start" : `Go to move #${move}`;
+            return (
+              <button key={move} onClick={() => jumpTo(move)}>
+                {description}
+              </button>
+            );
+          })}
+        </div>
       </div>
     </div>
   );

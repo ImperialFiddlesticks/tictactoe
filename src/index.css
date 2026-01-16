@@ -152,3 +152,42 @@ margin-top: 1rem;
 
   animation: winningGlow 1.5s ease-in-out infinite alternate;
 }
+.controls{
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.moveList {
+margin-top:15px;
+  display:flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  
+}
+
+.moveList button {
+   font-family: "Orbitron", sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #00f6ff;
+  background: rgba(0, 0, 0, 0.3); 
+  border: 1px solid rgba(0, 255, 255, 0.2);
+  border-radius: 4px;
+  padding: 0.3em 0.6em;
+  cursor: pointer;
+  width: 160px; 
+  text-align: center;
+  transition: all 0.2s ease-in-out;
+margin: 5px;
+}
+
+.moveList button:hover {
+color: #66ffff; 
+  border-color: #00f6ff;
+  background: rgba(0, 255, 255, 0.1); 
+  transform: scale(1.03); 
+}
